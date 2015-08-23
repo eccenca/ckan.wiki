@@ -29,7 +29,7 @@ In general, to provide the German localization for "extra" field keys, the simpl
 # The next line provides exact place in template where the translation occurs
 # ckan/templates/package/snippets/additional_info.html:77
 msgid "contact-email"
-msgstr "Kontanten EMAIL"
+msgstr "Kontakt E-mail"
 ```
 - Compile ckan.mo from ckan.po for German locale by running the following command (should be in ckan folder, where setup.py is located):
 ```
