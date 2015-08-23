@@ -2,7 +2,7 @@ Related documents from CKAN documentation:
 * http://docs.ckan.org/en/latest/contributing/string-i18n.html
 * http://docs.ckan.org/en/latest/contributing/i18n.html
 
-The "extra" fields are located in the template at templates/package/snippets/additional_info.html:73..81
+The "extra" fields are located in the template at ckan/templates/package/snippets/additional_info.html:73..81
 ```
       {% block extras scoped %}
         {% for extra in h.sorted_extras(pkg_dict.extras) %}
@@ -19,11 +19,11 @@ The keys are mapped to the translation engine via syntax, i.e. {{ _(key) }}. Thu
 
 For instance, in case user navigated CKAN under German language (i.e. http://127.0.0.1:5000/de by default for development version or http://yourckan.org/de for production deployment) and opened a dataset imported from CSW of Geomis Sachsen: http://yourckan.org/de/dataset/vorranggebiet-trassensicherung-eisenbahnstrecke-ohne-personenverkehr.
 
-Translation engine will look into de locale under i18n/de/LC_MESSAGES/ckan.mo, which is compiled from i18n/de/LC_MESSAGES/ckan.po and substitute the string "contact-email" to what is specified there.
+Translation engine will look into de locale under ckan/i18n/de/LC_MESSAGES/ckan.mo, which is compiled from ckan/i18n/de/LC_MESSAGES/ckan.po and substitute the string "contact-email" to what is specified there.
 
 In general, to provide the German localization for "extra" field keys, the simplest procedure would be as follows:
-1. Check out the exact name of the field to be translated by navigating the package/resource page. For instance, user translates "contact-email", therefore he copies "contact-email" to the buffer.
-2. Edit i18n/de/LC_MESSAGES/ckan.po and append the necessary translation to the end of the file. In our case that would be.
+- Check out the exact name of the field to be translated by navigating the package/resource page. For instance, user translates "contact-email", therefore he copies "contact-email" to the buffer.
+- Edit ckan/i18n/de/LC_MESSAGES/ckan.po and append the necessary translation to the end of the file. In our case that would be.
 ```
 # This is comment: additional translations for package extra fields
 # The next line provides exact place in template where the translation occurs
@@ -31,8 +31,8 @@ In general, to provide the German localization for "extra" field keys, the simpl
 msgid "contact-email"
 msgstr "Kontanten EMAIL"
 ```
-3. Compile ckan.mo from ckan.po for German locale by running the following command (should be in ckan folder, where setup.py is located):
+- Compile ckan.mo from ckan.po for German locale by running the following command (should be in ckan folder, where setup.py is located):
 ```
 python setup.py compile_catalog --locale de
 ```
-4. Restart CKAN
+- Restart CKAN
