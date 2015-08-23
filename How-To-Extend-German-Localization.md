@@ -55,5 +55,5 @@ For instance, to substitute ```[{"type": "publication", "value": "2013-03-04"}]`
 ```
 #Escape " characters inside the string!
 msgid "[{\"type\": \"publication\", \"value\": \"2013-03-04\"}]"
-msgstr "Published at 2013-03-04"
+msgstr "Veroeffentlicht 2013-03-04"
 ```
