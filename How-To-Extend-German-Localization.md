@@ -36,3 +36,24 @@ msgstr "Kontakt E-mail"
 python setup.py compile_catalog --locale de
 ```
 - Restart CKAN
+
+To deal with localization of values in the "extra" fields we can mark ```{{ value }}``` as ```{{ _(value) }}``` in the same template at ckan/templates/package/snippets/additional_info.html:73..81
+```
+      {% block extras scoped %}
+        {% for extra in h.sorted_extras(pkg_dict.extras) %}
+          {% set key, value = extra %}
+          <tr rel="dc:relation" resource="_:extra{{ i }}">
+            <th scope="row" class="dataset-label" property="rdfs:label">{{ _(key) }}</th>
+            <td class="dataset-details" property="rdf:value">{{ _(value) }}</td>
+          </tr>
+        {% endfor %}
+      {% endblock %}
+```
+After this edit the translations for the values of the extra fields can be dealt in the same fashion as for keys (see the procedure above).
+
+For instance, to substitute ```[{"type": "publication", "value": "2013-03-04"}]``` to ```Published at 2013-03-04``` you have to append ckan/i18n/de/LC_MESSAGES/ckan.po (then compile it and restart CKAN):
+```
+#Escape " characters inside the string!
+msgid "[{\"type\": \"publication\", \"value\": \"2013-03-04\"}]"
+msgstr "Published at 2013-03-04"
+```
